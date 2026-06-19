@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Private Video Access</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#111;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:700px;
+    text-align:center;
+    background:#1d1d1d;
+    padding:30px;
+    border-radius:15px;
+}
+
+h1{
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    margin-bottom:15px;
+    font-size:16px;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:8px;
+    background:#ff0000;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    opacity:0.9;
+}
+
+#error{
+    color:#ff4d4d;
+    margin-top:15px;
+}
+
+#videoSection{
+    display:none;
+    margin-top:20px;
+}
+
+iframe{
+    width:100%;
+    height:500px;
+    border:none;
+    border-radius:10px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Private Video Access</h1>
+
+    <input type="password" id="accessCode" placeholder="Enter Access Code">
+
+    <button onclick="unlockVideo()">Unlock Video</button>
+
+    <div id="error"></div>
+
+    <div id="videoSection">
+        <h2 style="margin-bottom:15px;">Video Unlocked</h2>
+
+        <iframe
+        src="https://www.youtube.com/embed/x7VKSExgEqg"
+        allowfullscreen>
+        </iframe>
+
+    </div>
+
+</div>
+
+<script>
+
+const ACCESS_CODE = "EAGLE CLUB 23";
+
+function unlockVideo(){
+
+    const code = document.getElementById("accessCode").value;
+
+    if(code === ACCESS_CODE){
+
+        document.getElementById("videoSection").style.display = "block";
+        document.getElementById("error").innerText = "";
+
+    }else{
+
+        document.getElementById("error").innerText = "Wrong Access Code!";
+    }
+}
+
+document.addEventListener("contextmenu", e => e.preventDefault());
+
+document.onkeydown = function(e){
+
+    if(
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && e.key === "I") ||
+        (e.ctrlKey && e.shiftKey && e.key === "J") ||
+        (e.ctrlKey && e.key === "U")
+    ){
+        return false;
+    }
+};
+
+</script>
+
+</body>
+</html>
